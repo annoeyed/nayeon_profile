@@ -92,10 +92,11 @@ const projects: {
   {
     name: "HALO Assessor",
     period: "Apr – May 2026",
-    note: "Excellence Award, MEGATHON 2026 (MegazoneCloud, 40 teams) · Backend",
+    note: "Excellence Award, MEGATHON 2026 (MegazoneCloud, 40 teams) · AI & backend",
     summary:
       "An AI assistant on Amazon Bedrock that turns cloud security findings into ISMS-P audit responses.",
     points: [
+      "Handled AI and backend: Bedrock (Claude) integration, RAG and prompt design, and the API",
       "Maps findings to ISMS-P controls, asks auditor-style questions, and re-evaluates risk from the answers",
       "Drafts remediation plans and audit-ready reports, with human approval before any change",
     ],
