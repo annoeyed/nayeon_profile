@@ -27,22 +27,31 @@ const PALETTE: Record<Theme, Record<string, string>> = {
   light: {
     "--bg": "#ffffff",
     "--surface": "#f4f7f8",
-    "--ink": "#172026",
-    "--body": "#38434c",
-    "--muted": "#66717b",
-    "--line": "#e1e6e9",
+    "--tint": "#e7f1f3",
+    "--ink": "#142026",
+    "--body": "#3a4650",
+    "--muted": "#67727c",
+    "--line": "#dfe5e8",
     "--accent": "#0f5c6b",
+    "--on-accent": "#ffffff",
   },
   dark: {
-    "--bg": "#0e1719",
-    "--surface": "#152225",
-    "--ink": "#eef2f3",
-    "--body": "#c6ced2",
-    "--muted": "#8f9ba1",
-    "--line": "#24333a",
+    "--bg": "#0d1618",
+    "--surface": "#132024",
+    "--tint": "#12292e",
+    "--ink": "#ecf1f2",
+    "--body": "#c3ccd0",
+    "--muted": "#8c989e",
+    "--line": "#22323a",
     "--accent": "#7cc7d3",
+    "--on-accent": "#0d1618",
   },
 };
+
+const EMAIL = "nykim727@gmail.com";
+const LINKEDIN = "https://www.linkedin.com/in/nykim727";
+const GITHUB = "https://github.com/annoeyed";
+const CALENDAR = "https://calendar.app.google/3YPAYcPyYAySSu8N6";
 
 const LINKS = {
   megathon: "https://iting.co.kr/event-hackathon-megathon-20260512/",
@@ -53,50 +62,69 @@ const LINKS = {
   askNews: "https://dhnews.co.kr/news/view/1065579718844184",
 };
 
+// 고객 대응 순서 (실제 순서가 있는 내용이라 번호를 붙임)
+const steps = [
+  {
+    title: "Briefing",
+    text: "Introduce Falcon to the customer's security team and answer their questions in writing, with sources.",
+  },
+  {
+    title: "PoC",
+    text: "Agree on scope and success criteria, run the tests, and report the results.",
+  },
+  {
+    title: "Deployment",
+    text: "Write the deployment plan and roll sensors out to Windows and macOS endpoints, in Korea and overseas.",
+  },
+  {
+    title: "Support",
+    text: "Answer first-line technical questions and keep install and deployment guides current.",
+  },
+];
+
 // 고객사 이름은 공개 페이지이므로 업종으로만 표기
-const engagements: { group: string; title: string; period: string; points: string[] }[] = [
+const engagements: { group: string; title: string; period: string; text: string }[] = [
   {
     group: "Deployments",
-    title: "CrowdStrike Falcon EDR deployment, AI startup",
+    title: "CrowdStrike Falcon EDR, AI startup",
     period: "Nov 2026 – present",
-    points: [
-      "Handled the introduction and PoC myself, then the deployment for company endpoints in Korea and overseas; wrote the deployment plan",
-    ],
+    text: "Handled the introduction and PoC myself, then the deployment for company endpoints in Korea and overseas. Wrote the deployment plan.",
   },
   {
     group: "Deployments",
-    title: "CrowdStrike Falcon EDR and Next-Gen SIEM deployment, enterprise IT services company",
+    title: "CrowdStrike Falcon EDR and Next-Gen SIEM, enterprise IT services company",
     period: "Nov 2026 – present",
-    points: ["EPP/EDR deployment and first-line technical support for a security monitoring platform upgrade"],
+    text: "EPP/EDR deployment and first-line technical support for a security monitoring platform upgrade.",
   },
   {
     group: "PoCs and proposals",
     title: "CrowdStrike Falcon EPP/EDR PoCs (3)",
     period: "Dec 2026, planned",
-    points: ["Server EPP (2), corporate PC endpoints (1)"],
+    text: "Server EPP (2) and corporate PC endpoints (1).",
   },
   {
     group: "PoCs and proposals",
     title: "EPP/EDR RFP response, e-commerce company",
     period: "Sep – Nov 2026",
-    points: [
-      "Proposal work and technical documents (security requirement answers, deployment and Jamf guides); handled the customer's PoC questions",
-    ],
+    text: "Proposal work and technical documents (security requirement answers, deployment and Jamf guides). Handled the customer's PoC questions.",
   },
   {
     group: "PoCs and proposals",
     title: "Chrome Enterprise Premium PoC, food manufacturer",
     period: "Jul – Aug 2026",
-    points: ["Verified the PoC test items and contributed to the results report"],
+    text: "Verified the PoC test items and contributed to the results report.",
   },
   {
     group: "Support and documentation",
-    title: "",
-    period: "",
-    points: [
-      "Technical responses for 5 prospective customers: written answers, proposal reviews, competitive comparisons, emergency install support",
-      "Multi-OS sensor deployment guide, PoC scenarios, and an internal CrowdStrike platform session",
-    ],
+    title: "Prospective customers (5)",
+    period: "Sep – Nov 2026",
+    text: "Written answers, proposal reviews, competitive comparisons, and emergency install support.",
+  },
+  {
+    group: "Support and documentation",
+    title: "Guides and internal sessions",
+    period: "2026",
+    text: "Multi-OS sensor deployment guide, PoC scenarios, and an internal CrowdStrike platform session.",
   },
 ];
 
@@ -113,12 +141,12 @@ const projects: {
   {
     name: "HALO Assessor",
     period: "Apr – May 2026",
-    note: "Excellence Award, MEGATHON 2026 (MegazoneCloud internal hackathon, 40 teams). AI and backend.",
+    note: "Excellence Award, MEGATHON 2026. AI and backend.",
     summary:
       "An AI assistant on Amazon Bedrock that turns cloud security findings into ISMS-P audit responses.",
     points: [
       "Built the AI and backend: Bedrock (Claude) integration, RAG and prompt design, and the API",
-      "Re-evaluates risk from auditor-style Q&A and drafts remediation plans and reports, with human approval before any change",
+      "Re-evaluates risk from auditor-style Q&A and drafts remediation plans, with human approval before any change",
     ],
     links: [{ label: "Event article", href: LINKS.megathon }],
   },
@@ -130,7 +158,7 @@ const projects: {
       "Automated vulnerability checks and remediation for Ubuntu and Rocky Linux servers, based on the KISA guide (U-01 – U-67).",
     points: [
       "Led the team across planning, design, and development",
-      "SSH/Ansible checks and bulk remediation with backups, regression alerts, and PDF/Excel/JSON reports",
+      "SSH/Ansible checks, bulk remediation with backups, regression alerts, and reports",
     ],
     links: [{ label: "GitHub", href: LINKS.autoisms }],
   },
@@ -148,7 +176,7 @@ const projects: {
   {
     name: "Bosolbosol",
     period: "Sep – Nov 2024",
-    note: "Honorable Mention, KISA Integrated Hackathon for Cybersecurity Talent Development. Project lead.",
+    note: "Honorable Mention, KISA cybersecurity talent hackathon. Project lead.",
     summary: "An integrated model for automatic masking by data type and anomaly detection.",
     points: [
       "YOLO-based masking rules and a Python blur/pixelation pipeline",
@@ -188,15 +216,12 @@ const credentials: { date: string; text: string; links?: Link[] }[] = [
   },
 ];
 
-// 섹션: 넓은 화면에서는 왼쪽에 제목, 오른쪽에 내용 (이력서와 같은 2단 구조)
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="grid gap-4 border-t border-[var(--line)] py-10 md:grid-cols-[10.5rem_1fr] md:gap-10">
-      <h2 className="text-[15px] font-semibold text-[var(--accent)]">{title}</h2>
-      <div className="min-w-0">{children}</div>
-    </section>
-  );
-}
+const NAV = [
+  { href: "#work", label: "Work" },
+  { href: "#projects", label: "Projects" },
+  { href: "#awards", label: "Awards" },
+  { href: "#contact", label: "Contact" },
+];
 
 function TextLink({ href, children }: { href: string; children: ReactNode }) {
   const external = href.startsWith("http");
@@ -208,6 +233,17 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
     >
       {children}
     </a>
+  );
+}
+
+function SectionHeading({ children, lead }: { children: ReactNode; lead?: ReactNode }) {
+  return (
+    <div className="mb-8 md:mb-10">
+      <h2 className="text-[28px] leading-tight font-semibold tracking-tight text-[var(--ink)] md:text-[32px]">
+        {children}
+      </h2>
+      {lead && <p className="mt-3 max-w-[60ch] text-[var(--muted)]">{lead}</p>}
+    </div>
   );
 }
 
@@ -238,53 +274,79 @@ export default function Home() {
       `From: ${name || "Anonymous"} <${email || "no-email-provided"}>\n\n${message}`,
     );
 
-    window.location.href = `mailto:nykim727@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
     form.reset();
   };
 
   const field =
-    "rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-[15px] text-[var(--ink)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--accent)]";
+    "w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2.5 text-[15px] text-[var(--ink)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--accent)]";
 
   return (
-    <main
+    <div
+      id="top"
       style={PALETTE[theme] as CSSProperties}
       className="min-h-screen bg-[var(--bg)] text-[17px] leading-[1.65] text-[var(--body)] transition-colors duration-300 motion-reduce:transition-none [&_a:focus-visible]:rounded-sm [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-[var(--accent)] [&_button:focus-visible]:outline-2 [&_button:focus-visible]:outline-offset-2 [&_button:focus-visible]:outline-[var(--accent)]"
     >
-      <div className="mx-auto max-w-4xl px-6 pb-20">
-        {/* Top bar */}
-        <div className="flex justify-end pt-6">
-          <button
-            type="button"
-            onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="rounded-full border border-[var(--line)] px-3 py-1 text-[13px] text-[var(--muted)] hover:text-[var(--ink)]"
-          >
-            {isDark ? "Light theme" : "Dark theme"}
-          </button>
-        </div>
+      {/* Navigation */}
+      <header className="sticky top-0 z-10 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_90%,transparent)] backdrop-blur">
+        <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-6 px-6">
+          <a href="#top" className="font-semibold text-[var(--ink)]">
+            Nayeon Kim
+          </a>
+          <div className="flex items-center gap-5 text-[15px] md:gap-7">
+            {NAV.map((n) => (
+              <a
+                key={n.href}
+                href={n.href}
+                className={`text-[var(--body)] hover:text-[var(--ink)] ${n.href === "#contact" ? "" : "hidden sm:inline"}`}
+              >
+                {n.label}
+              </a>
+            ))}
+            <button
+              type="button"
+              onClick={() => setTheme(isDark ? "light" : "dark")}
+              className="rounded-full border border-[var(--line)] px-3 py-1 text-[13px] text-[var(--muted)] hover:text-[var(--ink)]"
+            >
+              {isDark ? "Light theme" : "Dark theme"}
+            </button>
+          </div>
+        </nav>
+      </header>
 
+      <main className="mx-auto max-w-5xl px-6">
         {/* Hero */}
-        <header className="flex flex-col-reverse gap-8 pt-10 pb-14 sm:flex-row sm:items-start sm:justify-between">
-          <div className="max-w-[38rem]">
-            <h1 className="text-[2.75rem] leading-[1.1] font-semibold tracking-tight text-[var(--ink)] md:text-6xl">
-              Nayeon Kim
+        <section className="grid items-center gap-10 pt-16 pb-14 md:grid-cols-[1fr_auto] md:pt-24 md:pb-20">
+          <div>
+            <p className="font-medium text-[var(--ink)]">
+              Nayeon Kim, Security Solution Engineer at MegazoneCloud
+            </p>
+            <h1 className="mt-5 max-w-[20ch] text-[40px] leading-[1.08] font-semibold tracking-tight text-[var(--ink)] md:text-[56px]">
+              From the first briefing to a working deployment of CrowdStrike Falcon.
             </h1>
-            <p className="mt-4 text-xl text-[var(--ink)] md:text-[22px]">
-              Security Solution Engineer at MegazoneCloud
+            <p className="mt-6 max-w-[52ch] text-lg">
+              I help customers adopt Falcon: introductions, PoCs, deployments, and technical
+              support. CrowdStrike Certified Falcon Administrator (CCFA), with a background in
+              AI security research.
             </p>
-            <p className="mt-4">
-              I work with customers on CrowdStrike Falcon, from introductions and PoCs to
-              deployment and technical support. CrowdStrike Certified Falcon Administrator
-              (CCFA).
-            </p>
-            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
-              <TextLink href="mailto:nykim727@gmail.com">nykim727@gmail.com</TextLink>
-              <TextLink href="https://www.linkedin.com/in/nykim727">LinkedIn</TextLink>
-              <TextLink href="https://github.com/annoeyed">GitHub</TextLink>
-            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-[15px] font-medium text-[var(--on-accent)] hover:opacity-90"
+              >
+                Email me
+              </a>
+              <a
+                href="#projects"
+                className="rounded-full border border-[var(--line)] px-5 py-2.5 text-[15px] font-medium text-[var(--ink)] hover:border-[var(--accent)]"
+              >
+                See projects
+              </a>
+            </div>
           </div>
 
           {/* Memoji: 원본 이미지에서 얼굴 부분만 보이도록 잘라서 표시 */}
-          <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-3xl bg-white ring-1 ring-[var(--line)] md:w-40">
+          <div className="relative order-first aspect-square w-28 overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-[var(--line)] md:order-none md:w-64 md:rounded-[2rem]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/KakaoTalk_20251211_203532349_02.png"
@@ -293,74 +355,89 @@ export default function Home() {
               style={{ width: "153.6%", left: "-24.8%", top: "-66.75%" }}
             />
           </div>
-        </header>
+        </section>
 
-        <Section title="About">
-          <p className="max-w-[65ch]">
-            I&apos;ve been interested in where security and AI meet since college, when I
-            researched multi‑agent LLM systems at TAIS Lab and received the Outstanding Paper
-            Award at KIPS ASK 2025 as first author. Now I work on endpoint security with
-            CrowdStrike Falcon at MegazoneCloud.
+        {/* Now */}
+        <section className="rounded-2xl bg-[var(--tint)] px-6 py-5 md:px-8">
+          <p className="text-[var(--ink)]">
+            <span className="font-semibold text-[var(--accent)]">Now</span>
+            <span className="mx-3 text-[var(--muted)]">/</span>
+            Two Falcon EDR deployments in progress, and three EPP/EDR PoCs planned for December
+            2026.
           </p>
-        </Section>
+        </section>
 
-        <Section title="Experience">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-            <h3 className="text-lg font-semibold text-[var(--ink)]">MegazoneCloud</h3>
-            <p className="text-[15px] text-[var(--muted)] tabular-nums">
-              Feb 2026 – present{tenure ? ` (${tenure})` : ""}
-            </p>
-          </div>
-          <p className="text-[var(--ink)]">Security Solution Engineer, HALO ISV Security Solution Unit</p>
-          <p className="mt-1 text-[15px] text-[var(--muted)]">
-            CrowdStrike Falcon since Jun 2026: customer introductions, PoCs, deployments, and
-            technical support.
-          </p>
+        {/* How I work */}
+        <section className="pt-20 md:pt-28">
+          <SectionHeading lead="The four stages I work through with customers, from the first meeting to day-to-day support.">
+            How I work with customers
+          </SectionHeading>
+          <ol className="grid gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((s, i) => (
+              <li key={s.title} className="bg-[var(--bg)] p-6">
+                <p className="text-[15px] font-semibold text-[var(--accent)] tabular-nums">{i + 1}</p>
+                <h3 className="mt-2 text-lg font-semibold text-[var(--ink)]">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-          <div className="mt-8 space-y-8">
+        {/* Work */}
+        <section id="work" className="scroll-mt-20 pt-20 md:pt-28">
+          <SectionHeading
+            lead={
+              <>
+                MegazoneCloud, HALO ISV Security Solution Unit. Feb 2026 – present
+                {tenure ? ` (${tenure})` : ""}. CrowdStrike Falcon since Jun 2026.
+              </>
+            }
+          >
+            Work
+          </SectionHeading>
+          <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
             {GROUPS.map((g) => (
-              <div key={g}>
-                <h4 className="mb-3 text-[15px] font-semibold text-[var(--ink)]">{g}</h4>
-                <div className="space-y-4">
+              <div key={g} className="grid gap-4 py-8 md:grid-cols-[13rem_1fr] md:gap-10">
+                <h3 className="font-semibold text-[var(--ink)]">{g}</h3>
+                <div className="space-y-6">
                   {engagements
                     .filter((e) => e.group === g)
-                    .map((e, i) => (
-                      <div key={e.title || `${g}-${i}`}>
-                        {e.title && (
-                          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                            <p className="font-medium text-[var(--ink)]">{e.title}</p>
-                            <p className="text-[15px] text-[var(--muted)] tabular-nums">{e.period}</p>
-                          </div>
-                        )}
-                        <ul className="mt-1 max-w-[65ch] list-disc space-y-1 pl-5 marker:text-[var(--muted)]">
-                          {e.points.map((pt) => (
-                            <li key={pt}>{pt}</li>
-                          ))}
-                        </ul>
+                    .map((e) => (
+                      <div key={e.title}>
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                          <p className="font-medium text-[var(--ink)]">{e.title}</p>
+                          <p className="text-[15px] text-[var(--muted)] tabular-nums">{e.period}</p>
+                        </div>
+                        <p className="mt-1 max-w-[65ch]">{e.text}</p>
                       </div>
                     ))}
                 </div>
               </div>
             ))}
           </div>
-        </Section>
+        </section>
 
-        <Section title="Projects">
-          <div className="space-y-9">
+        {/* Projects */}
+        <section id="projects" className="scroll-mt-20 pt-20 md:pt-28">
+          <SectionHeading lead="Hackathon and school projects, mostly as project lead.">Projects</SectionHeading>
+          <div className="grid gap-5 md:grid-cols-2">
             {projects.map((p) => (
-              <article key={p.name}>
+              <article
+                key={p.name}
+                className="flex flex-col rounded-2xl border border-[var(--line)] p-6 md:p-7"
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h3 className="text-lg font-semibold text-[var(--ink)]">{p.name}</h3>
+                  <h3 className="text-xl font-semibold text-[var(--ink)]">{p.name}</h3>
                   <p className="text-[15px] text-[var(--muted)] tabular-nums">{p.period}</p>
                 </div>
-                <p className="text-[15px] text-[var(--muted)]">{p.note}</p>
-                <p className="mt-2 max-w-[65ch] text-[var(--ink)]">{p.summary}</p>
-                <ul className="mt-1 max-w-[65ch] list-disc space-y-1 pl-5 marker:text-[var(--muted)]">
+                <p className="mt-1 text-[15px] text-[var(--muted)]">{p.note}</p>
+                <p className="mt-4 text-[var(--ink)]">{p.summary}</p>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed marker:text-[var(--muted)]">
                   {p.points.map((pt) => (
                     <li key={pt}>{pt}</li>
                   ))}
                 </ul>
-                <p className="mt-2 flex flex-wrap gap-x-5 text-[15px]">
+                <p className="mt-auto flex flex-wrap gap-x-5 pt-5 text-[15px]">
                   {p.links.map((l) => (
                     <TextLink key={l.href + l.label} href={l.href}>
                       {l.label}
@@ -370,23 +447,14 @@ export default function Home() {
               </article>
             ))}
           </div>
-        </Section>
+        </section>
 
-        <Section title="Skills">
-          <dl className="space-y-2">
-            {skills.map((s) => (
-              <div key={s.label} className="grid gap-x-6 sm:grid-cols-[10rem_1fr]">
-                <dt className="text-[15px] text-[var(--muted)]">{s.label}</dt>
-                <dd className="text-[var(--ink)]">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Section>
-
-        <Section title="Certifications and awards">
-          <ul className="space-y-3">
+        {/* Awards */}
+        <section id="awards" className="scroll-mt-20 pt-20 md:pt-28">
+          <SectionHeading>Certifications and awards</SectionHeading>
+          <ul className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
             {credentials.map((a) => (
-              <li key={a.text} className="grid gap-x-6 sm:grid-cols-[6rem_1fr]">
+              <li key={a.text} className="grid gap-x-10 gap-y-1 py-4 sm:grid-cols-[7rem_1fr]">
                 <span className="text-[15px] text-[var(--muted)] tabular-nums">{a.date}</span>
                 <span className="text-[var(--ink)]">
                   {a.text}
@@ -403,75 +471,110 @@ export default function Home() {
               </li>
             ))}
           </ul>
-        </Section>
+        </section>
 
-        <Section title="Education">
-          <div className="space-y-5">
-            <div>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <h3 className="font-semibold text-[var(--ink)]">Sungshin Women&apos;s University</h3>
+        {/* Skills and education */}
+        <section className="grid gap-14 pt-20 md:grid-cols-2 md:gap-10 md:pt-28">
+          <div>
+            <SectionHeading>Skills</SectionHeading>
+            <dl className="space-y-4">
+              {skills.map((s) => (
+                <div key={s.label}>
+                  <dt className="text-[15px] text-[var(--muted)]">{s.label}</dt>
+                  <dd className="text-[var(--ink)]">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <SectionHeading>Education</SectionHeading>
+            <div className="space-y-5">
+              <div>
+                <p className="font-semibold text-[var(--ink)]">Sungshin Women&apos;s University</p>
+                <p>B.S. in Convergence Security Engineering</p>
                 <p className="text-[15px] text-[var(--muted)] tabular-nums">Mar 2021 – Aug 2025</p>
               </div>
-              <p>B.S. in Convergence Security Engineering</p>
-            </div>
-            <div>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <h3 className="font-semibold text-[var(--ink)]">TAIS Lab, undergraduate researcher</h3>
+              <div>
+                <p className="font-semibold text-[var(--ink)]">TAIS Lab, undergraduate researcher</p>
+                <p>Multi‑agent LLM systems: architecture, scalability, and security</p>
                 <p className="text-[15px] text-[var(--muted)] tabular-nums">Oct 2024 – Sep 2025</p>
               </div>
-              <p>Multi‑agent LLM systems: architecture, scalability, and security.</p>
             </div>
           </div>
-        </Section>
+        </section>
 
-        <Section title="Contact">
-          <dl className="space-y-2">
-            {[
-              { k: "Email", v: <TextLink href="mailto:nykim727@gmail.com">nykim727@gmail.com</TextLink> },
-              { k: "LinkedIn", v: <TextLink href="https://www.linkedin.com/in/nykim727">in/nykim727</TextLink> },
-              { k: "GitHub", v: <TextLink href="https://github.com/annoeyed">@annoeyed</TextLink> },
-              { k: "Discord", v: <span className="text-[var(--ink)]">an.noeyed</span> },
-            ].map((row) => (
-              <div key={row.k} className="grid gap-x-6 sm:grid-cols-[6rem_1fr]">
-                <dt className="text-[15px] text-[var(--muted)]">{row.k}</dt>
-                <dd>{row.v}</dd>
-              </div>
-            ))}
-          </dl>
+        {/* Contact */}
+        <section id="contact" className="scroll-mt-20 pt-20 pb-20 md:pt-28">
+          <div className="grid gap-10 rounded-3xl bg-[var(--tint)] p-7 md:grid-cols-2 md:p-12">
+            <div>
+              <h2 className="text-[28px] leading-tight font-semibold tracking-tight text-[var(--ink)] md:text-[32px]">
+                Contact
+              </h2>
+              <p className="mt-3 max-w-[40ch]">
+                Email is the fastest way to reach me. I usually reply within a day.
+              </p>
+              <p className="mt-6 text-xl">
+                <TextLink href={`mailto:${EMAIL}`}>{EMAIL}</TextLink>
+              </p>
+              <dl className="mt-6 space-y-1.5 text-[15px]">
+                <div className="flex gap-3">
+                  <dt className="w-20 text-[var(--muted)]">LinkedIn</dt>
+                  <dd>
+                    <TextLink href={LINKEDIN}>in/nykim727</TextLink>
+                  </dd>
+                </div>
+                <div className="flex gap-3">
+                  <dt className="w-20 text-[var(--muted)]">GitHub</dt>
+                  <dd>
+                    <TextLink href={GITHUB}>@annoeyed</TextLink>
+                  </dd>
+                </div>
+                <div className="flex gap-3">
+                  <dt className="w-20 text-[var(--muted)]">Discord</dt>
+                  <dd className="text-[var(--ink)]">an.noeyed</dd>
+                </div>
+                <div className="flex gap-3">
+                  <dt className="w-20 text-[var(--muted)]">Calendar</dt>
+                  <dd>
+                    <TextLink href={CALENDAR}>Book a call</TextLink>
+                  </dd>
+                </div>
+              </dl>
+            </div>
 
-          <form
-            onSubmit={handleContactSubmit}
-            className="mt-8 grid max-w-xl gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5"
-          >
-            <p className="text-[15px] text-[var(--muted)]">
-              Send a message. This opens your email app with the message filled in.
-            </p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <label className="flex flex-col gap-1 text-[14px] text-[var(--muted)]">
+            <form onSubmit={handleContactSubmit} className="grid content-start gap-3">
+              <label className="grid gap-1 text-[14px] text-[var(--muted)]">
                 Name
                 <input name="name" type="text" placeholder="Your name" className={field} />
               </label>
-              <label className="flex flex-col gap-1 text-[14px] text-[var(--muted)]">
+              <label className="grid gap-1 text-[14px] text-[var(--muted)]">
                 Email
                 <input name="email" type="email" placeholder="you@example.com" className={field} />
               </label>
-            </div>
-            <label className="flex flex-col gap-1 text-[14px] text-[var(--muted)]">
-              Message
-              <textarea name="message" rows={3} className={`resize-none ${field}`} />
-            </label>
-            <div className="flex flex-wrap items-center gap-4">
-              <button
-                type="submit"
-                className="rounded-full bg-[var(--accent)] px-5 py-2 text-[15px] font-medium text-[var(--bg)] hover:opacity-90"
-              >
-                Write email
-              </button>
-              <TextLink href="https://calendar.app.google/3YPAYcPyYAySSu8N6">Book a call</TextLink>
-            </div>
-          </form>
-        </Section>
-      </div>
-    </main>
+              <label className="grid gap-1 text-[14px] text-[var(--muted)]">
+                Message
+                <textarea name="message" rows={4} className={`resize-none ${field}`} />
+              </label>
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <button
+                  type="submit"
+                  className="rounded-full bg-[var(--accent)] px-5 py-2.5 text-[15px] font-medium text-[var(--on-accent)] hover:opacity-90"
+                >
+                  Write email
+                </button>
+                <span className="text-[13px] text-[var(--muted)]">Opens your email app.</span>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-[var(--line)]">
+        <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-6 py-6 text-[14px] text-[var(--muted)]">
+          <span>© 2026 Nayeon Kim</span>
+          <span>Updated Nov 2026</span>
+        </div>
+      </footer>
+    </div>
   );
 }
