@@ -58,8 +58,7 @@ const engagements: { group: string; title: string; period: string; points: strin
     title: "EPP/EDR RFP response — e-commerce company",
     period: "Sep – Nov 2026",
     points: [
-      "Proposal work and technical documents (security requirement answers, sensor deployment and Jamf integration guides)",
-      "Handled the customer's PoC questions",
+      "Proposal work and technical documents (security requirement answers, deployment and Jamf guides); handled the customer's PoC questions",
     ],
   },
   {
@@ -96,9 +95,8 @@ const projects: {
     summary:
       "An AI assistant on Amazon Bedrock that turns cloud security findings into ISMS-P audit responses.",
     points: [
-      "Handled AI and backend: Bedrock (Claude) integration, RAG and prompt design, and the API",
-      "Maps findings to ISMS-P controls, asks auditor-style questions, and re-evaluates risk from the answers",
-      "Drafts remediation plans and audit-ready reports, with human approval before any change",
+      "Built the AI and backend: Bedrock (Claude) integration, RAG and prompt design, and the API",
+      "Re-evaluates risk from auditor-style Q&A and drafts remediation plans and reports, with human approval before any change",
     ],
     links: [{ label: "Event recap", href: LINKS.megathon }],
   },
@@ -110,8 +108,7 @@ const projects: {
       "Automated vulnerability checks and remediation for Ubuntu and Rocky Linux servers, based on the KISA guide (U-01 – U-67).",
     points: [
       "Led the team as PL across planning, design, and development",
-      "SSH-based checks and bulk remediation with config backups, multi-server runs through Ansible inventory",
-      "Before/after config diff, alerts when a fixed item becomes vulnerable again, and PDF/Excel/JSON reports",
+      "SSH/Ansible checks and bulk remediation with backups, regression alerts, and PDF/Excel/JSON reports",
     ],
     links: [{ label: "GitHub", href: LINKS.autoisms }],
   },
@@ -121,8 +118,7 @@ const projects: {
     note: "3rd KISIA Information Security Developer Hackathon · PL",
     summary: "Detects code vulnerabilities and opens patch PRs using LLM and RAG.",
     points: [
-      "Designed the LLM security-patch pipeline with a CWE/OWASP RAG index",
-      "Takes Semgrep and Bandit findings and generates and validates patches in git diff format",
+      "LLM patch pipeline with a CWE/OWASP RAG index, built on Semgrep and Bandit findings",
       "Opens patch PRs through the GitHub API, supporting 8+ languages",
     ],
     links: [{ label: "GitHub", href: LINKS.forti }],
@@ -133,8 +129,7 @@ const projects: {
     note: "Honorable Mention, KISA Integrated Hackathon for Cybersecurity Talent Development · PL",
     summary: "An integrated model for automatic masking by data type and anomaly detection.",
     points: [
-      "Defined sensitive-data criteria for medical data and designed YOLO-based masking rules",
-      "Built a Python masking pipeline (blur/pixelation) and automated checks for minimization, de-identification, encryption, MFA, and access control",
+      "YOLO-based masking rules and a Python blur/pixelation pipeline",
       "Cut the masking failure rate from 40% to under 8%",
     ],
     links: [{ label: "KISA press release", href: LINKS.kisa }],
@@ -230,18 +225,37 @@ export default function Home() {
       <div className="mx-auto flex min-h-screen max-w-4xl flex-col px-6 py-16">
         {/* Hero */}
         <header className="flex-1">
-          <div className="mt-6 text-sm font-medium tracking-[0.24em] text-zinc-500 uppercase">
-            Security Solution Engineer · CrowdStrike Falcon
+          <div className="mt-6 flex items-start justify-between gap-6">
+            <div>
+              <div className="text-sm font-medium tracking-[0.24em] text-zinc-500 uppercase">
+                Security Solution Engineer · CrowdStrike Falcon
+              </div>
+
+              <h1 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight">
+                Nayeon Kim
+              </h1>
+
+              <p className={`mt-4 max-w-xl text-base md:text-lg leading-relaxed ${muted}`}>
+                Security engineer at MegazoneCloud, working on CrowdStrike Falcon from
+                introduction and PoC to deployment.
+              </p>
+            </div>
+
+            {/* Memoji: 원본 이미지에서 얼굴 부분만 보이도록 잘라서 표시 */}
+            <div
+              className={`relative aspect-square w-24 shrink-0 overflow-hidden rounded-2xl bg-white ring-1 md:w-32 ${
+                isDark ? "ring-zinc-800" : "ring-zinc-200"
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/KakaoTalk_20251211_203532349_02.png"
+                alt="Nayeon's memoji"
+                className="absolute max-w-none select-none"
+                style={{ width: "153.6%", left: "-24.8%", top: "-66.75%" }}
+              />
+            </div>
           </div>
-
-          <h1 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight">
-            Nayeon Kim
-          </h1>
-
-          <p className={`mt-4 max-w-xl text-base md:text-lg leading-relaxed ${muted}`}>
-            Security engineer at MegazoneCloud, working on CrowdStrike Falcon from introduction
-            and PoC to deployment.
-          </p>
 
           <div className="mt-10 flex flex-wrap gap-3">
             {["CrowdStrike Falcon · CCFA", "EDR / EPP", "Cloud Security (AWS)", "AI Security"].map(
@@ -403,8 +417,7 @@ export default function Home() {
                 <p className="text-xs text-zinc-500">Oct 2024 – Sep 2025</p>
               </div>
               <p className={`max-w-2xl text-sm leading-relaxed ${muted}`}>
-                Researched the move from generative AI to agentic AI, focusing on multi‑agent
-                system architecture, scalability, and security.
+                Multi‑agent LLM systems — architecture, scalability, and security.
               </p>
             </div>
           </div>
