@@ -4,14 +4,75 @@ html {
   scroll-behavior: smooth;
 }
 
+body {
+  margin: 0;
+  font-family:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui,
+    "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 3D 아이콘: 미모지처럼 천천히 둥실거리고, 마우스를 올리면 살짝 흔들림 */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-4deg);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1.12);
+  }
+  25% {
+    transform: rotate(-10deg) scale(1.12);
+  }
+  75% {
+    transform: rotate(10deg) scale(1.12);
+  }
+}
+
+.icon-float {
+  animation: float 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.icon-hover:hover .icon-float,
+.icon-float:hover {
+  animation: wiggle 0.6s ease-in-out;
+}
+
+/* 처음 보일 때 한 번만 아래에서 올라오며 나타남 */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
-
-body {
-  margin: 0;
-  font-family: "IBM Plex Sans", var(--font-plex-sans), system-ui, sans-serif;
-  -webkit-text-size-adjust: 100%;
+  .icon-float,
+  .icon-hover:hover .icon-float,
+  .icon-float:hover {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
