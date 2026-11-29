@@ -73,8 +73,8 @@ const engagements: { group: string; title: string; period: string; points: strin
     title: "",
     period: "",
     points: [
-      "Technical support for 5 customers — installation support, proposal reviews, technical answers",
-      "Multi-OS sensor deployment guide, PoC scenarios, and internal CrowdStrike sessions",
+      "Technical responses for 5 prospective customers — written answers, proposal reviews, competitive comparisons, emergency install support",
+      "Multi-OS sensor deployment guide, PoC scenarios, and an internal CrowdStrike platform session",
     ],
   },
 ];
