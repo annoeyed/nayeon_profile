@@ -45,7 +45,7 @@ const engagements: { group: string; title: string; period: string; points: strin
     group: "Deployments",
     title: "CrowdStrike Falcon EDR + Next-Gen SIEM deployment — enterprise IT services company",
     period: "Nov 2026 – Present",
-    points: ["Part of a security monitoring platform upgrade, handling first-line EPP/EDR technical support"],
+    points: ["EPP/EDR deployment and first-line technical support for a security monitoring platform upgrade"],
   },
   {
     group: "PoCs & proposals",
@@ -164,7 +164,7 @@ const credentials: { date: string; text: string; links?: Link[] }[] = [
     ],
   },
   {
-    date: "Nov 2024",
+    date: "Dec 2024",
     text: "Honorable Mention — KISA Integrated Hackathon for Cybersecurity Talent Development (Bosolbosol, PL)",
     links: [{ label: "Press release", href: LINKS.kisa }],
   },
@@ -298,8 +298,8 @@ export default function Home() {
                 Security Solution Engineer · HALO ISV Security Solution Unit
               </p>
               <p className={`max-w-2xl pt-1 text-sm leading-relaxed ${muted}`}>
-                Joined as a Cloud Security SA. Since Jun 2026 I&apos;ve covered CrowdStrike Falcon —
-                customer introductions, PoCs, deployments, and technical support.
+                Since Jun 2026 I&apos;ve covered CrowdStrike Falcon — customer introductions, PoCs,
+                deployments, and technical support.
               </p>
             </div>
             <div className={`space-y-7 border-l pl-4 ${border}`}>
