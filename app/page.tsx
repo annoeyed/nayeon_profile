@@ -77,7 +77,7 @@ const engagements: {
         customer: "AI startup",
         period: "Nov 2026 –",
         status: "In progress",
-        text: "Ran the introduction and PoC myself (Jul – Aug 2026), now leading the deployment to about 330 Windows and macOS endpoints in Korea and overseas. Wrote the deployment plan: MDM and installer-package rollout per OS, then a staged switch from detection to prevention.",
+        text: "Ran the introduction and PoC myself (Jul – Aug 2026) and now lead the deployment to the company's Windows and macOS endpoints in Korea and overseas.",
       },
       {
         title: "CrowdStrike Falcon EDR and Next-Gen SIEM",
