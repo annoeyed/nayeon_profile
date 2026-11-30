@@ -77,7 +77,7 @@ const engagements: {
         customer: "AI startup",
         period: "Nov 2026 –",
         status: "In progress",
-        text: "Ran the introduction and PoC myself (Jul – Aug 2026) and now lead the deployment to the company's Windows and macOS endpoints in Korea and overseas.",
+        text: "Ran the introduction and PoC myself (Jul – Aug 2026) and now handle the deployment to the company's Windows and macOS endpoints in Korea and overseas. The pilot is under way: MDM for macOS and an installer package for Windows, rolled out company-wide in detection mode before switching to prevention.",
       },
       {
         title: "CrowdStrike Falcon EDR and Next-Gen SIEM",
@@ -102,7 +102,7 @@ const engagements: {
         title: "CrowdStrike Falcon EPP/EDR RFP",
         customer: "E-commerce company",
         period: "Sep – Nov 2026",
-        text: "Worked on the proposal and wrote the slides on how Falcon compares with competing products. Wrote guides for the sensor network allowlist (with Splunk integration), VDI golden-image deployment, and Jamf/PPPC setup, and handled PoC questions.",
+        text: "Wrote the proposal slides on how Falcon compares with competing products and answered the security requirements with evidence. Wrote guides for the sensor network allowlist (with Splunk integration), VDI golden-image deployment, and Jamf/PPPC setup, and handled PoC questions.",
       },
       {
         title: "Chrome Enterprise Premium PoC",
