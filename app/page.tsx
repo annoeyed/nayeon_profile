@@ -150,7 +150,7 @@ const projects: {
     name: "HALO Assessor",
     period: "Apr – May 2026",
     award: "Excellence Award, MEGATHON 2026 (40 teams)",
-    role: "AI and backend",
+    role: "Engineer, all AI and backend work",
     summary:
       "An AI assistant on Amazon Bedrock that turns cloud security findings into ISMS-P audit responses.",
     points: [
@@ -165,7 +165,7 @@ const projects: {
     name: "AUTOISMS",
     period: "Feb 2026",
     award: "Excellent Project Award, Hyundai AutoEver Mobility SW School",
-    role: "Technical lead, team of 5",
+    role: "Project lead (technical), team of 5",
     summary:
       "Automated vulnerability checks and remediation for Ubuntu and Rocky Linux servers (KISA U-01 – U-67).",
     points: [
@@ -179,7 +179,7 @@ const projects: {
     name: "Forticode",
     period: "Aug 2025",
     award: "3rd KISIA Information Security Developer Hackathon",
-    role: "Project lead, team of 4",
+    role: "Project lead (technical), team of 4",
     summary: "Finds code vulnerabilities and opens patch pull requests using an LLM and RAG.",
     points: [
       "LLM patch pipeline with a FAISS RAG index of CWE and OWASP documents",
@@ -192,7 +192,7 @@ const projects: {
     name: "Bosolbosol",
     period: "Sep – Nov 2024",
     award: "Honorable Mention, KISA cybersecurity talent hackathon",
-    role: "Project lead, team of 4",
+    role: "Project lead (technical), team of 4",
     summary:
       "Automatic masking for operating-room CCTV, plus anomaly detection on personal-data access logs, in one solution.",
     points: [
