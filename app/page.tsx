@@ -102,7 +102,7 @@ const engagements: {
         title: "CrowdStrike Falcon EPP/EDR RFP",
         customer: "E-commerce company",
         period: "Sep – Nov 2026",
-        text: "Answered and documented 61 security requirements, wrote sensor deployment and Jamf integration guides, and handled PoC questions.",
+        text: "Answered each security requirement with evidence from vendor docs, written vendor and distributor answers, and NFR tests. Wrote the proposal's differentiator and SLA sections and guides for the sensor network allowlist (with Splunk integration), VDI golden-image deployment, and Jamf/PPPC setup, and handled PoC questions.",
       },
       {
         title: "Chrome Enterprise Premium PoC",
