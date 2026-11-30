@@ -84,7 +84,7 @@ const engagements: {
         customer: "Enterprise IT services company",
         period: "Nov 2026 –",
         status: "In progress",
-        text: "Involved since the proposal in Oct 2026. Handling EPP/EDR deployment and first-line technical support within a consortium.",
+        text: "Involved from the proposal stage (Oct 2026). Coordinated consortium roles and the WBS; first-line EPP/EDR technical support.",
       },
     ],
   },
@@ -207,6 +207,7 @@ const projects: {
 
 const credentials: { date: string; text: string; links?: Link[] }[] = [
   { date: "Nov 2026", text: "CrowdStrike Certified Falcon Administrator (CCFA)" },
+  { date: "Aug 2026", text: "CrowdStrike Champions Associate (5 pillars)" },
   { date: "Jun 2026", text: "Excellent Project Award, Hyundai AutoEver Mobility SW School (AUTOISMS)" },
   {
     date: "May 2026",
