@@ -149,38 +149,42 @@ const projects: {
   {
     name: "HALO Assessor",
     period: "Apr – May 2026",
-    award: "Excellence Award, MEGATHON 2026",
+    award: "Excellence Award, MEGATHON 2026 (40 teams)",
     role: "AI and backend",
     summary:
       "An AI assistant on Amazon Bedrock that turns cloud security findings into ISMS-P audit responses.",
     points: [
-      "Bedrock (Claude) integration, RAG and prompt design, and the API",
-      "Maps findings to ISMS-P controls and drafts remediation plans, with approval before any change",
+      "Bedrock integration, RAG and prompts grounded in CIS Benchmarks and AWS security best practices, and the API",
+      "Maps CSPM findings to ISMS-P controls with rules (mapping.json); the LLM only explains and answers audit questions, to limit hallucination",
+      "Re-scores risk from AI auditor questions and owner answers, then drafts remediation plans and audit reports",
+      "Never changes resources directly: fixes are simulated first, then approved by a person",
     ],
     links: [{ label: "Event article", href: LINKS.megathon }],
   },
   {
     name: "AUTOISMS",
-    period: "Jan – Feb 2026",
+    period: "Feb 2026",
     award: "Excellent Project Award, Hyundai AutoEver Mobility SW School",
-    role: "Project lead",
+    role: "Technical lead, team of 5",
     summary:
       "Automated vulnerability checks and remediation for Ubuntu and Rocky Linux servers (KISA U-01 – U-67).",
     points: [
-      "SSH checks and bulk remediation with config backups, Ansible for many servers",
-      "Before/after config diffs, regression alerts, and PDF, Excel, and JSON reports",
+      "Designed the architecture (FastAPI control server, SSH and Ansible engine, SQLite history) and integrated the team's scripts",
+      "SSH checks for all 67 KISA items, automatic fixes for 46 with config backups, Ansible for multi-server checks",
+      "Before/after config diffs, regression alerts on re-check, and PDF, CSV, and JSON reports",
     ],
     links: [{ label: "GitHub", href: LINKS.autoisms }],
   },
   {
     name: "Forticode",
-    period: "Jul – Aug 2025",
+    period: "Aug 2025",
     award: "3rd KISIA Information Security Developer Hackathon",
-    role: "Project lead",
+    role: "Project lead, team of 4",
     summary: "Finds code vulnerabilities and opens patch pull requests using an LLM and RAG.",
     points: [
-      "Patch pipeline on Semgrep and Bandit findings, with a CWE/OWASP RAG index",
-      "Opens patch PRs through the GitHub API, 8+ languages",
+      "LLM patch pipeline with a FAISS RAG index of CWE and OWASP documents",
+      "Puts Bandit and Semgrep findings and source documents into the prompt to generate git diff patches with explanations",
+      "Automates branch-to-PR through the GitHub API, demoed on a deliberately vulnerable test app",
     ],
     links: [{ label: "GitHub", href: LINKS.forti }],
   },
@@ -188,12 +192,14 @@ const projects: {
     name: "Bosolbosol",
     period: "Sep – Nov 2024",
     award: "Honorable Mention, KISA cybersecurity talent hackathon",
-    role: "Project lead",
-    summary: "Automatic masking for operating-room CCTV footage, extended to images and text.",
+    role: "Project lead, team of 4",
+    summary:
+      "Automatic masking for operating-room CCTV, plus anomaly detection on personal-data access logs, in one solution.",
     points: [
-      "Finds faces with YOLO-Face and blurs them with OpenCV; images go through the same pipeline",
-      "Masks text such as passwords with regular expressions",
-      "Processes new videos automatically with cron, with a processing status dashboard",
+      "Planned the solution and led role assignment and weekly mentoring sessions",
+      "Built the masking myself: YOLO-Face detection (confidence 0.5 and up), OpenCV Gaussian blur, cron for new videos",
+      "Anomaly detection: per-minute access counts run through Azure Anomaly Detector to flag spikes and drops, validated on synthetic data",
+      "Designed image and text (regex) masking and the processing status and access-risk dashboards",
     ],
     links: [{ label: "KISA press release", href: LINKS.kisa }],
   },
@@ -459,7 +465,7 @@ export default function Home() {
         </Section>
 
         {/* Projects */}
-        <Section id="projects" title="Projects" sub="Hackathon and school projects, mostly as project lead">
+        <Section id="projects" title="Projects" sub="Hackathon and school projects">
           <div className="grid gap-3 md:grid-cols-2">
             {projects.map((p) => (
               <article key={p.name} className="flex flex-col rounded-2xl bg-[var(--box)] p-6 md:p-7">
