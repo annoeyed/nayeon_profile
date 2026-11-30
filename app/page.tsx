@@ -155,7 +155,7 @@ const projects: {
       "An AI assistant on Amazon Bedrock that turns cloud security findings into ISMS-P audit responses.",
     points: [
       "Bedrock integration, RAG and prompts grounded in CIS Benchmarks and AWS security best practices, and the API",
-      "Maps CSPM findings to ISMS-P controls with rules (mapping.json); the LLM only explains and answers audit questions, to limit hallucination",
+      "Maps CSPM findings to ISMS-P controls with rules; the LLM only explains and answers audit questions, to limit hallucination",
       "Re-scores risk from AI auditor questions and owner answers, then drafts remediation plans and audit reports",
       "Never changes resources directly: fixes are simulated first, then approved by a person",
     ],
@@ -197,7 +197,7 @@ const projects: {
       "Automatic masking for operating-room CCTV, plus anomaly detection on personal-data access logs, in one solution.",
     points: [
       "Planned the solution and led role assignment and weekly mentoring sessions",
-      "Built the masking myself: YOLO-Face detection (confidence 0.5 and up), OpenCV Gaussian blur, cron for new videos",
+      "Built the masking myself: YOLO-Face detection, OpenCV Gaussian blur, cron for new videos",
       "Anomaly detection: per-minute access counts run through Azure Anomaly Detector to flag spikes and drops, validated on synthetic data",
       "Designed image and text (regex) masking and the processing status and access-risk dashboards",
     ],
